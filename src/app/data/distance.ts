@@ -1,8 +1,8 @@
 import type { Unit } from "../models/unit";
 
 export const DISTANCE_UNITS: Unit[] = [
-    { id: "mm", name: "Millimetre", symbol: "mm", factor: 0.01 },
-    { id: "cm", name: "Centimetre", symbol: "cm", factor: 0.1 },
+    { id: "mm", name: "Millimetre", symbol: "mm", factor: 0.001 },
+    { id: "cm", name: "Centimetre", symbol: "cm", factor: 0.01 },
     { id: "dm", name: "Decimetre", symbol: "dm", factor: 0.1 },
     { id: "m", name: "Metre", symbol: "m", factor: 1 },
     { id: "km", name: "Kilometre", symbol: "km", factor: 1000 },

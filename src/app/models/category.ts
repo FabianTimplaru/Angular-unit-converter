@@ -5,3 +5,5 @@ export interface Category {
     name: string;
     icon: string;
 }
+
+export type PhysicalCategoryId = Exclude<CategoryId, 'currency'>;

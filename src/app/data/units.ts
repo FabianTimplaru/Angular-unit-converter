@@ -1,7 +1,7 @@
 import { WEIGHT_UNITS } from "./weight";
 import { DISTANCE_UNITS } from "./distance";
 import { VOLUME_UNITS } from "./volume";
-import { CategoryId } from "../models/category";
+import type { CategoryId } from "../models/category";
 import type { Unit } from "../models/unit";
 
 export const UNITS: Record<Exclude<CategoryId, 'currency'>, Unit[]> = {
