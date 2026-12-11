@@ -1,0 +1,13 @@
+<mat-toolbar>
+    <span>AXIS</span>
+    <nav class="main-navigation">
+        @for (category of categories; track category.id){
+        <a mat-button [routerLink]="'/' + category.id" routerLinkActive="active">
+            <mat-icon>
+                {{category.icon}}
+            </mat-icon>
+            {{category.name}}
+        </a>
+        }
+    </nav>
+</mat-toolbar>

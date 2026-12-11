@@ -1,3 +1,24 @@
 import { Routes } from '@angular/router';
+import { CATEGORIES } from './data/categories';
+import { Converter } from './components/converter/converter';
 
-export const routes: Routes = [];
+const categoryRoutes: Routes = CATEGORIES.map(category => ({
+    path: category.id,
+    component: Converter,
+    data: {
+        categoryId: category.id
+    },
+    title: `${category.name} | AXIS`
+}));
+
+export const routes: Routes = [
+    {
+        path: '',
+        redirectTo: 'distance',
+        pathMatch: 'full'
+    },
+    ...categoryRoutes,
+    { path: '**', redirectTo: 'distance' }
+];
+
+
