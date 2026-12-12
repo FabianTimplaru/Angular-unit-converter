@@ -12,6 +12,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { DecimalPipe } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { CurrencyConverter } from '../currency-converter/currency-converter';
 
 @Component({
   imports: [
@@ -21,7 +22,8 @@ import { MatButtonModule } from '@angular/material/button';
     MatSelectModule,
     MatInputModule,
     MatButtonModule,
-    DecimalPipe
+    DecimalPipe,
+    CurrencyConverter
   ],
   selector: 'app-converter',
   styleUrl: './converter.scss',

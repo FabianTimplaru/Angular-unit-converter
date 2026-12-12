@@ -77,7 +77,12 @@
     } @else {
     <p>Conversion reference not available</p>
     }
+    @if (conversionError(); as error) {
+    <p class="conversion-error" role="alert">
+        {{ error }}
+    </p>
+    }
 </section>
 } @else {
-<p>currency converter not implemented yet</p>
+<app-currency-converter />
 }

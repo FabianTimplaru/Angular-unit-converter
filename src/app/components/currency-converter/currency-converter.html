@@ -1,0 +1,121 @@
+<section class="conversion-box">
+    <form [formGroup]="form">
+
+        <div class="source">
+
+            <mat-form-field>
+                <mat-label>Amount</mat-label>
+
+                <input matInput type="number" formControlName="amount" min="0" step="any">
+
+                @if (form.controls.amount.hasError('required')) {
+                <mat-error>Enter an amount</mat-error>
+                }
+
+                @if (form.controls.amount.hasError('min')) {
+                <mat-error>Amount cannot be negative</mat-error>
+                }
+
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>From currency</mat-label>
+
+                <mat-select formControlName="fromCurrency">
+                    @for (currency of availableCurrencies; track currency.code) {
+                    <mat-option [value]="currency.code">
+                        {{ currency.name }} ({{ currency.code }})
+                    </mat-option>
+                    }
+                </mat-select>
+
+            </mat-form-field>
+        </div>
+
+        <div class="swap">
+            <div class="swap">
+                <button mat-icon-button type="button" (click)="swapCurrencies()" aria-label="Swap currencies">
+                    <mat-icon>swap_horiz</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="target">
+            <div class="target">
+                <mat-form-field>
+                    <mat-label>To currency</mat-label>
+
+                    <mat-select formControlName="toCurrency">
+                        @for (currency of availableCurrencies; track currency.code) {
+                        <mat-option [value]="currency.code">
+                            {{ currency.name }} ({{ currency.code }})
+                        </mat-option>
+                        }
+                    </mat-select>
+
+                </mat-form-field>
+
+                <div class="conversion-result">
+                    <span class="result-label">Result</span>
+
+                    <output aria-label="Conversion result">
+                        @if (exchangeRateState().status === 'loading') {
+                        <mat-spinner diameter="24"></mat-spinner>
+                        } @else if (result() !== null) {
+                        {{ result() | number:'1.0-6' }}
+                        <span class="result-unit">
+                            {{ formValue().toCurrency }}
+                        </span>
+                        } @else {
+                        —
+                        }
+                    </output>
+                    @if (conversionError(); as error) {
+                    <p class="conversion-error" role="alert">
+                        {{ error }}
+                    </p>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+<section class="conversion-reference">
+    <section class="conversion-reference">
+        <h2>Exchange rate reference</h2>
+
+        @if (exchangeRateState(); as state) {
+        @switch (state.status) {
+        @case ('loading') {
+        <p>Retrieving exchange rate...</p>
+        }
+
+        @case ('success') {
+        <p>
+            1 {{ state.data.base }} =
+            {{ state.data.rate | number:'1.0-10' }}
+            {{ state.data.quote }}
+        </p>
+        @if (state.data.date) {
+        <p class="rate-date">
+            Rate date: {{ state.data.date | date:'dd.MM.yyyy' }}
+        </p>
+
+        <p class="rate-source">
+            Source: Frankfurter
+        </p>
+        } @else {
+        <p>Identical currencies — no exchange rate required.</p>
+        }
+        }
+
+        @case ('error') {
+        <p class="conversion-error" role="alert">
+            {{ state.message }}
+        </p>
+        }
+        }
+        }
+    </section>
+</section>
