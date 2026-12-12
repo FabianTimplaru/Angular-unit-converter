@@ -8,7 +8,7 @@ const categoryRoutes: Routes = CATEGORIES.map(category => ({
     data: {
         categoryId: category.id
     },
-    title: `${category.name} | AXIS`
+    title: `${category.name} | CONVEX`
 }));
 
 export const routes: Routes = [

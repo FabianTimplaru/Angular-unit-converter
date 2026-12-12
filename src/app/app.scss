@@ -1,0 +1,12 @@
+.main-content {
+    max-width: var(--content-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+@media (max-width:768px) {
+    .main-content {
+        padding: 24px 16px;
+    }
+}

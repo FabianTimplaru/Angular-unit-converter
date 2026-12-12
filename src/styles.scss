@@ -4,19 +4,23 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use './styles/converter';
 
 html {
   height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$rose-palette,
+  @include mat.theme((color: (primary: mat.$rose-palette,
         tertiary: mat.$red-palette,
       ),
       typography: Roboto,
       density: 0,
-    )
-  );
+    ));
+
+  @include mat.theme-overrides((color:(primary: var(--color-primary),
+        on-primary: var(--color-surface),
+        surface: var(--color-surface),
+        on-surface: var(--color-text),
+        on-surface-variant: var(--color-text-muted),
+        outline: var(--color-border))));
 }
 
 body {
@@ -28,12 +32,45 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: Roboto, Arial, sans-serif;
 
   // Reset the user agent margin.
   margin: 0;
-  height: 100%;
+  min-height: 100vh;
 }
+
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  --color-primary: #D71920;
+  --color-primary-hover: #B5121B;
+  --color-dark: #141416;
+  --color-secondary: #29292D;
+  --color-bg: #F2F3F5;
+  --color-surface: #FFFFFF;
+  --color-border: #D1D3D7;
+  --color-text: #18181B;
+  --color-text-muted: #71717A;
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.06);
+  --transition-speed: 180ms;
+  --content-width: 1100px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}

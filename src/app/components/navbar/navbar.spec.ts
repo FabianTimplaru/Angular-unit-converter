@@ -32,7 +32,7 @@ describe('Navbar', () => {
 
   it('should display the application name', () => {
     const toolbar = fixture.nativeElement.querySelector('mat-toolbar');
-    expect(toolbar.textContent).toContain('AXIS');
+    expect(toolbar.textContent).toContain('CONVEX');
   });
 
   it('should render the correct category links', () => {
