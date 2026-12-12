@@ -1,8 +1,83 @@
-@if (category(); as selectedCategory){
-<section class="category">
+@if (category(); as selectedCategory) {
+<section class="conversion-header">
     <mat-icon>
         {{selectedCategory.icon}}
     </mat-icon>
     <h1>{{selectedCategory.name}}</h1>
 </section>
+}
+
+@if (categoryId() !== 'currency') {
+<section class="conversion-box">
+    <form [formGroup]="form">
+        <div class="source">
+            <mat-form-field>
+                <mat-label>Amount</mat-label>
+                <input matInput type="number" formControlName="amount" min="0" step="any">
+                @if (form.controls.amount.hasError('required')) {
+                <mat-error>Enter an amount</mat-error>
+                }
+                @if (form.controls.amount.hasError('min')) {
+                <mat-error>Amount cannot be negative</mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label> From unit </mat-label>
+                <mat-select formControlName="fromUnitId">
+                    @for (unit of units(); track unit.id) {
+                    <mat-option [value]="unit.id">
+                        {{ unit.name }} ({{ unit.symbol }})
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+
+        <div class="swap">
+            <button mat-icon-button type="button" (click)="swapUnits()" aria-label="Swap conversion units">
+                <mat-icon>swap_horiz</mat-icon>
+            </button>
+        </div>
+
+
+        <div class="target">
+            <mat-form-field>
+                <mat-label>To unit</mat-label>
+                <mat-select formControlName="toUnitId">
+                    @for(unit of units(); track unit.id){
+                    <mat-option [value]="unit.id">
+                        {{ unit.name }} ({{ unit.symbol }})
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <div class="conversion-result">
+                <span class="result-label">Result</span>
+                <output aria-label="Conversion result">
+                    @if (result() !== null) {
+                    {{ result() | number:'1.0-10' }}
+                    <span class="result-unit">{{ toUnit()?.symbol }}</span>
+                    } @else {
+                    —
+                    }
+                </output>
+            </div>
+        </div>
+    </form>
+</section>
+
+<section class="conversion-reference">
+    <h2>Conversion reference</h2>
+    @if (fromUnit() && toUnit() && conversionFactor() !== null) {
+    <p>
+        1 {{fromUnit()?.symbol}} = {{conversionFactor() |number:'1.0-10'}} {{toUnit()?.symbol}}
+    </p>
+    } @else {
+    <p>Conversion reference not available</p>
+    }
+</section>
+} @else {
+<p>currency converter not implemented yet</p>
 }
